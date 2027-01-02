@@ -33,7 +33,7 @@ def test_varint() raises:
     check_varint(128, "8001")
     check_varint(150, "9601")
     check_varint(300, "ac02")
-    check_varint(UInt64.MAX, "ffffffffffffffffff01")
+    check_varint(UInt64.max, "ffffffffffffffffff01")
 
 
 def test_varint_errors() raises:
@@ -64,8 +64,8 @@ def test_zigzag() raises:
     assert_equal(zigzag_encode32(-2), 3)
     assert_equal(zigzag_encode32(2147483647), 4294967294)
     assert_equal(zigzag_encode32(-2147483648), 4294967295)
-    assert_equal(zigzag_encode64(Int64.MAX), UInt64.MAX - 1)
-    assert_equal(zigzag_encode64(Int64.MIN), UInt64.MAX)
+    assert_equal(zigzag_encode64(Int64.max), UInt64.max - 1)
+    assert_equal(zigzag_encode64(Int64.min), UInt64.max)
     for v in [0, -1, 1, -2, 2, 2147483647, -2147483648]:
         assert_equal(Int(zigzag_decode32(zigzag_encode32(Int32(v)))), v)
         assert_equal(Int(zigzag_decode64(zigzag_encode64(Int64(v)))), v)

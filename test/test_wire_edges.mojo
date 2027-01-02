@@ -556,10 +556,10 @@ def test_oneof_last_wins() raises:
 
 
 def test_zigzag_extremes() raises:
-    assert_equal(zigzag_decode64(UInt64.MAX), Int64.MIN)
-    assert_equal(zigzag_decode64(UInt64.MAX - 1), Int64.MAX)
-    assert_equal(zigzag_decode32(UInt32(0xFFFFFFFF)), Int32.MIN)
-    assert_equal(zigzag_decode32(UInt32(0xFFFFFFFE)), Int32.MAX)
+    assert_equal(zigzag_decode64(UInt64.max), Int64.min)
+    assert_equal(zigzag_decode64(UInt64.max - 1), Int64.max)
+    assert_equal(zigzag_decode32(UInt32(0xFFFFFFFF)), Int32.min)
+    assert_equal(zigzag_decode32(UInt32(0xFFFFFFFE)), Int32.max)
 
 
 def test_varint_value_masking() raises:
@@ -611,7 +611,7 @@ def test_varint_overflow() raises:
     var top = WireReader(from_hex("8080808080808080807f"))
     assert_equal(top.varint(), UInt64(1) << 63)
     var all_ones = WireReader(from_hex("ffffffffffffffffff03"))
-    assert_equal(all_ones.varint(), UInt64.MAX)
+    assert_equal(all_ones.varint(), UInt64.max)
 
     # Tenth byte with the continuation flag set is an 11-byte attempt.
     var continued = WireReader(from_hex("80808080808080808080"))

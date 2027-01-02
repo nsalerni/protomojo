@@ -27,10 +27,10 @@ def test_integer_keys_follow_quoted_integer_rules() raises:
     assert_equal(parsed.int32_values[3], "b")
     assert_equal(parsed.int32_values[100], "c")
     assert_equal(parsed.int32_values[4], "d")
-    assert_equal(parsed.int64_values[Int64.MIN], "e")
-    assert_equal(parsed.uint64_values[UInt64.MAX], "f")
+    assert_equal(parsed.int64_values[Int64.min], "e")
+    assert_equal(parsed.uint64_values[UInt64.max], "f")
     assert_equal(parsed.sint32_values[0], "g")
-    assert_equal(parsed.fixed32_values[UInt32.MAX], "h")
+    assert_equal(parsed.fixed32_values[UInt32.max], "h")
 
 
 def test_integer_keys_reject_padding_and_nested_quotes() raises:
